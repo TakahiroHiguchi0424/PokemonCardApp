@@ -11,6 +11,7 @@ import org.example.project.di.AppContainer
 import org.example.project.ui.navigation.Screen
 import org.example.project.ui.screen.CardDetailScreen
 import org.example.project.ui.screen.CardListScreen
+import org.example.project.ui.screen.TitleScreen
 import org.example.project.ui.viewmodel.CardViewModel
 
 @Composable
@@ -21,7 +22,7 @@ fun App(
         CardViewModel(appContainer.cardRepository)
     }
 
-    var currentScreen by remember { mutableStateOf<Screen>(Screen.List) }
+    var currentScreen by remember { mutableStateOf<Screen>(Screen.Title) }
 
     LaunchedEffect(Unit) {
         viewModel.loadInitialCards()
@@ -29,6 +30,14 @@ fun App(
 
     MaterialTheme {
         when (val screen = currentScreen) {
+            Screen.Title -> {
+                TitleScreen(
+                    onStart = {
+                        currentScreen = Screen.List
+                    }
+                )
+            }
+
             Screen.List -> {
                 CardListScreen(
                     viewModel = viewModel,
