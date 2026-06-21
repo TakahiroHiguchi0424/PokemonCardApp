@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import org.example.project.android.AndroidAppContainer
 
 class MainActivity : ComponentActivity() {
+    
 
     private val appContainer by lazy { AndroidAppContainer() }
 
